@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Афиша мероприятий</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f3f6fb;
+padding:20px;
+margin:0;
+}
+
+.title{
+font-size:32px;
+font-weight:bold;
+margin-bottom:30px;
+text-align:center;
+}
+
+.events{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+transition:0.2s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card h2{
+margin-top:0;
+font-size:24px;
+}
+
+.date{
+color:#666;
+margin-bottom:10px;
+}
+
+.button{
+background:#2AABEE;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+font-size:16px;
+}
+
+.form{
+display:none;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+margin-top:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.submit{
+background:#2AABEE;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">🎫 Афиша мероприятий</div>
+
+<div class="events">
+
+<div class="card">
+<h2>Молодежный форум</h2>
+<div class="date">20 июня • Саратов</div>
+<p>Форум для обсуждения молодежных инициатив.</p>
+<button class="button" onclick="openForm('Молодежный форум')">Подать заявку</button>
+</div>
+
+<div class="card">
+<h2>IT Хакатон</h2>
+<div class="date">5 июля • Технопарк</div>
+<p>48 часов разработки стартап проектов.</p>
+<button class="button" onclick="openForm('IT Хакатон')">Подать заявку</button>
+</div>
+
+<div class="card">
+<h2>Волонтерская программа</h2>
+<div class="date">10 июля</div>
+<p>Социальные и экологические проекты.</p>
+<button class="button" onclick="openForm('Волонтерская программа')">Подать заявку</button>
+</div>
+
+</div>
+
+<div class="form" id="form">
+
+<h2 id="eventTitle"></h2>
+
+<input type="text" id="name" placeholder="Ваше ФИО">
+
+<input type="text" id="phone" placeholder="Телефон">
+
+<button class="submit" onclick="send()">Отправить заявку</button>
+
+</div>
+
+<script>
+
+let selectedEvent = ""
+
+function openForm(event){
+
+selectedEvent = event
+
+document.getElementById("form").style.display="block"
+document.getElementById("eventTitle").innerText = "Заявка: " + event
+
+window.scrollTo(0,document.body.scrollHeight)
+
+}
+
+function send(){
+
+let name = document.getElementById("name").value
+let phone = document.getElementById("phone").value
+
+let data = JSON.stringify({
+event:selectedEvent,
+name:name,
+phone:phone
+})
+
+Telegram.WebApp.sendData(data)
+
+alert("Заявка отправлена!")
+
+}
+
+</script>
+
+</body>
+</html>
